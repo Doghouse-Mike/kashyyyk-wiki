@@ -35,3 +35,12 @@ h1, h2, h3, h4, h5, h6,
 .external-link::after {
   content: none;
 }
+
+// SWRPG (5.3.1): the converted theme forces heading anchors visible; keep
+// Quartz's show-on-hover. Unlayered beats the theme's layer.
+:is(h1, h2, h3, h4, h5, h6)[id] > a[role="anchor"] {
+  opacity: 0;
+}
+:is(h1, h2, h3, h4, h5, h6)[id]:hover > a[role="anchor"] {
+  opacity: 1;
+}

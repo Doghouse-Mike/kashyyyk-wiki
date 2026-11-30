@@ -104,13 +104,16 @@ function addGlobalPageResources(ctx: BuildCtx, componentResources: ComponentReso
   // scrolls every ancestor, window included, so landing on a deep link (e.g.
   // one weapon in a 600-note folder) jumps the page hundreds of pixels down.
   // Keep the reveal, but scroll only the explorer list.
+  // Guarded and block-scoped: 5.3's tests run the prescript without a DOM.
   componentResources.beforeDOMLoaded.push(`
-    const nativeScrollIntoView = Element.prototype.scrollIntoView
-    Element.prototype.scrollIntoView = function (arg) {
-      const list = this.closest && this.closest(".explorer-ul")
-      if (!list) return nativeScrollIntoView.call(this, arg)
-      const offset = this.getBoundingClientRect().top - list.getBoundingClientRect().top
-      list.scrollTo({ top: list.scrollTop + offset - list.clientHeight / 3, behavior: "smooth" })
+    if (typeof Element !== "undefined") {
+      const nativeScrollIntoView = Element.prototype.scrollIntoView
+      Element.prototype.scrollIntoView = function (arg) {
+        const list = this.closest && this.closest(".explorer-ul")
+        if (!list) return nativeScrollIntoView.call(this, arg)
+        const offset = this.getBoundingClientRect().top - list.getBoundingClientRect().top
+        list.scrollTo({ top: list.scrollTop + offset - list.clientHeight / 3, behavior: "smooth" })
+      }
     }
   `)
 
