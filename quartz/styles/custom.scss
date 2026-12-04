@@ -44,3 +44,12 @@ h1, h2, h3, h4, h5, h6,
 :is(h1, h2, h3, h4, h5, h6)[id]:hover > a[role="anchor"] {
   opacity: 1;
 }
+
+// Kashyyyk: most links point out to Wookieepedia (notes not on the site). The
+// per-link inline SVG icon added ~150 MB to the build, so mark them with CSS instead.
+article a.external::after {
+  content: "↗";
+  font-size: 0.75em;
+  margin-left: 0.1em;
+  opacity: 0.6;
+}
