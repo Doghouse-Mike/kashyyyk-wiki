@@ -46,6 +46,7 @@ configuration:
         textHighlight: "#b3aa0288"
   links:
     markdownLinkResolution: shortest
+    openLinksInNewTab: true
     externalLinkIcon: false
   contentIndex:
     enableSiteMap: true
